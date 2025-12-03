@@ -24,7 +24,6 @@ import (
 	"github.com/hashicorp/nomad/helper"
 	"github.com/hashicorp/nomad/plugins/base"
 	"github.com/hashicorp/nomad/plugins/drivers"
-	"github.com/hashicorp/nomad/plugins/drivers/utils"
 	"github.com/hashicorp/nomad/plugins/shared/hclspec"
 	"github.com/hashicorp/nomad/plugins/shared/structs"
 	"oss.indeed.com/go/libtime"
@@ -141,7 +140,7 @@ type lookupFunc = func(string) (string, error)
 
 func (p *Plugin) doFingerprint(find lookupFunc) *drivers.Fingerprint {
 	// disable if non-root or non-linux systems
-	if util.IsLinuxOS() && !utils.IsUnixRoot() {
+	if util.IsLinuxOS() {
 		return failure(drivers.HealthStateUndetected, drivers.DriverRequiresRootMessage)
 	}
 
