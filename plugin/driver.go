@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"time"
 
@@ -139,9 +140,10 @@ func (p *Plugin) fingerprint(ctx context.Context, ch chan<- *drivers.Fingerprint
 type lookupFunc = func(string) (string, error)
 
 func (p *Plugin) doFingerprint(find lookupFunc) *drivers.Fingerprint {
-	// disable if non-root or non-linux systems
-	if util.IsLinuxOS() {
-		return failure(drivers.HealthStateUndetected, drivers.DriverRequiresRootMessage)
+	// disable if non-linux systems
+	if !util.IsLinuxOS() {
+
+		return failure(drivers.HealthStateUndetected, "not a Linux system - runtime is "+runtime.GOOS)
 	}
 
 	// inspect nsenter binary
